@@ -15,8 +15,6 @@ Simulador de consola en C++ que compara tres algoritmos de reemplazo de páginas
 - [Algoritmos implementados](#algoritmos-implementados)
 - [Estructura del repositorio](#estructura-del-repositorio)
 - [Compilación y ejecución](#compilación-y-ejecución)
-- [Ejemplo de ejecución](#ejemplo-de-ejecución)
-- [Resultados](#resultados)
 - [Diagramas de flujo](#diagramas-de-flujo)
 
 ---
@@ -64,47 +62,13 @@ OS-Proyecto2-MemoriaVirtual/
 
 ## Compilación y ejecución
 
-Requiere un compilador de C++ (probado con `g++`). No usa bibliotecas externas.
-
 ```bash
 mkdir -p output
 g++ -Wall -Wextra -g3 main.cpp Implementations/PageReplacement.cpp -o output/main
 ./output/main
 ```
 
-## Ejemplo de ejecución
 
-Entrada: referencias `0 1 2 3 0 1 4 0 1 2 3 4` con **3 marcos**.
-
-```
-=== CONFIGURACION ===
-Referencias: 0 1 2 3 0 1 4 0 1 2 3 4
-Total de referencias: 12
-Numero de frames: 3
-
-=== ALGORITMO FIFO ===
-Referencias               0       1       2       3       0       1       4       0       1       2       3       4
-FRAME 1                   0       0       0       3       3       3       4       4       4       4       4       4
-FRAME 2                   -       1       1       1       0       0       0       0       0       2       2       2
-FRAME 3                   -       -       2       2       2       1       1       1       1       1       3       3
-FALLOS DE PAGINA          X       X       X       X       X       X       X       -       -       X       X       -
-TOTAL DE FALLOS DE PAGINA: 9
-```
-
-El programa imprime a continuación las tablas de Óptimo y LRU con el mismo formato.
-
-## Resultados
-
-Con la cadena `0 1 2 3 0 1 4 0 1 2 3 4`:
-
-| Algoritmo | 3 marcos | 4 marcos |
-|---|:---:|:---:|
-| FIFO | 9 | **10** |
-| Óptimo | 7 | 6 |
-| LRU | 10 | 8 |
-
-- **Óptimo** obtiene la menor cantidad de fallos en ambos casos. Sirve como referencia teórica porque requiere conocer las referencias futuras.
-- **FIFO** aumenta de 9 a 10 fallos al pasar de 3 a 4 marcos: es la **anomalía de Belady**. Óptimo y LRU no la presentan.
 
 ## Diagramas de flujo
 
