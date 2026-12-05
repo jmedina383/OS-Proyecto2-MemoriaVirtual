@@ -13,8 +13,7 @@
 
 struct Frame {
 
-    // Page currently loaded in the frame.
-    // -1 means that no page has been loaded.
+    // Page number when ocupado is true. An occupied frame can hold -1.
     int pagina = -1;
 
     // True when the frame holds a page.

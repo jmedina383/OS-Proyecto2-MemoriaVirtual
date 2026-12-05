@@ -39,7 +39,7 @@ int DLList<T>::getSize() const {
 }
 
 /*
-    getHead(): returns a constant pointer to the head node
+    getHead(): returns a pointer to the head node for read-only access
     allows traversing the nodes to inspect their data
 */
 template <typename T>
@@ -48,7 +48,7 @@ const IntDLLNode<T>* DLList<T>::getHead() const {
 }
 
 /*
-    getTail(): returns a constant pointer to the tail node
+    getTail(): returns a pointer to the tail node for read-only access
     allows traversing the nodes to inspect their data
 */
 template <typename T>
